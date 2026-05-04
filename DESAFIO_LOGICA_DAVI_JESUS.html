@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!-- Don't worry about the language, I super got this -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint Senai | Me dá 10, Marcelo, por favor</title>
+    <!-- Só um 10zinho só, nunca te pedi nada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
+     <style>
+        body{
+                   font-family: "PT Sans", sans-serif;
+                   font-weight: 400;
+                   font-style: normal;
+                   font-size: x-large;
+            }
+     </style>
+</head>
+    <!-- Fun fact, I never used ChatGPT -->
+<body>
+    <script>
+        //They all accept hexadecimal numbers, like 1e5, It might be a bug, but I don't know how to fix it, so it's a feature.
+        let distanceTravelled = parseFloat(prompt(`Qual a distância percorrida, em Km, da sua casa até o trabalho?`));
+        while (isNaN(distanceTravelled)==1 || distanceTravelled <= 0) {
+          alert('Por favor, digite um número maior que zero');
+          distanceTravelled = parseFloat(prompt(`Qual a distância percorrida, em Km, da sua casa até o trabalho?`)); 
+        };
+        // Their names are pretty self-explanatory, aka clear, obvious, straightforward, etc.
+        let consumptionAverage = parseFloat(prompt(`Qual o consumo médio do seu veículo (em km/L)?`));
+        while (isNaN(consumptionAverage)==1 || consumptionAverage <= 0) {
+          alert('Você não vai conseguir, digite um número');
+          consumptionAverage = parseFloat(prompt(`Qual o consumo médio do seu veículo (em km/L)?`)); 
+        };
+        // The car needs fuel to run, who knew?
+        let neededFuel = distanceTravelled/consumptionAverage;
+        document.writeln(`O volume de combustível necessário é de ${neededFuel} litros`); document.writeln("<br>");
+        let gasStationAmount = parseInt(prompt(`Quantos postos você pesquisou?`)); 
+        while (isNaN(gasStationAmount)==1 || gasStationAmount <= 0)      {
+            alert('Não faça isso, digite apenas números');
+            gasStationAmount = parseInt(prompt(`Quantos postos você pesquisou?`)); 
+        }
+        // Keeping track of the sum and lowest amount, using a gimmick variable, instead of i or index, because I'm not like the other guys.
+         let totalSum = 0;
+         let lowestPrice = Number.POSITIVE_INFINITY;    
+         for (let gimmickVariable = 1; gimmickVariable <= gasStationAmount; gimmickVariable++) {
+             let gasPrice = parseFloat(prompt(`Qual o valor pesquisado no ${gimmickVariable}° posto?`));
+           while (isNaN(gasPrice)==1 || gasPrice <= 0)  {
+            alert('Meu site é inquebrável');
+            gasPrice = parseFloat(prompt(`Qual o valor pesquisado no ${gimmickVariable}° posto?`));
+           }
+            totalSum = totalSum + gasPrice;   
+            if (lowestPrice > gasPrice) {
+                lowestPrice = gasPrice;
+            }        
+         };
+         // Fun fact, I ran into an infinite loop because I had 2 let's with the same name.
+         let averagePrice = totalSum/gasStationAmount; 
+         let dailyCost = 2*(lowestPrice*neededFuel);
+         document.writeln(`O menor valor pesquisado é R$${lowestPrice} reais`); document.writeln("<br>");
+         document.writeln(`A média dos valores pesquisados é R$${averagePrice} reais`); document.writeln("<br>");
+         document.writeln(`O gasto diário (Ida e Volta) é de R$${dailyCost} reais`);   
+         // Huge thanks to Tchan and Alana for teaching me the basics of javascript.    
+    </script>
+</body>
+</html>
